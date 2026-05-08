@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Stored Sensor Readings</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg1: #0f172a;
+      --bg2: #1e293b;
+      --text: #e2e8f0;
+      --muted: #94a3b8;
+      --brand1: #7c3aed;
+      --brand2: #06b6d4;
+      --gradient: linear-gradient(135deg, var(--brand1), var(--brand2));
+    }
+
+    body {
+      background: radial-gradient(900px 500px at 0% -10%, rgba(124,58,237,0.35), transparent),
+                  radial-gradient(900px 500px at 100% 10%, rgba(6,182,212,0.28), transparent),
+                  linear-gradient(180deg, var(--bg1), var(--bg2));
+      color: var(--text);
+      font-family: 'Inter', 'Segoe UI', system-ui, -apple-system, sans-serif;
+      text-align: center;
+      padding: 22px 16px 28px;
+      margin: 0;
+    }
+
+    h1 {
+      margin: 8px 0 18px;
+      font-weight: 800;
+      letter-spacing: 0.2px;
+      text-shadow: 0 10px 30px rgba(124,58,237,0.25);
+    }
+
+    a {
+      color: var(--text);
+      font-weight: 700;
+      text-decoration: none;
+      display: inline-block;
+      margin-bottom: 18px;
+      padding: 8px 14px;
+      border-radius: 999px;
+      background: linear-gradient(180deg, rgba(255,255,255,0.14), rgba(255,255,255,0.06));
+      border: 1px solid rgba(255,255,255,0.18);
+      box-shadow: 0 8px 20px rgba(0,0,0,0.35);
+      transition: transform 0.15s ease, box-shadow 0.2s ease;
+    }
+    a:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 16px 28px rgba(0,0,0,0.45);
+    }
+
+    table {
+      width: 94%;
+      margin: auto;
+      border-collapse: collapse;
+      background: rgba(255,255,255,0.06);
+      border: 1px solid rgba(255,255,255,0.1);
+      border-radius: 14px;
+      overflow: hidden;
+      box-shadow: 0 24px 48px rgba(0,0,0,0.45);
+      backdrop-filter: blur(6px);
+    }
+    th, td {
+      padding: 12px 14px;
+      border-bottom: 1px solid rgba(255,255,255,0.08);
+    }
+    th {
+      background: var(--gradient);
+      color: white;
+      text-transform: uppercase;
+      font-size: 12px;
+      letter-spacing: 0.8px;
+    }
+    tr:nth-child(even) {
+      background-color: rgba(255,255,255,0.03);
+    }
+    tr:hover {
+      background: rgba(124,58,237,0.08);
+    }
+  </style>
+</head>
+<body>
+  <h1>📊 Recent Sensor Readings</h1>
+  <a href="/">← Back to Dashboard</a>
+  <table>
+    <thead>
+      <tr>
+        <th>Timestamp</th>
+        <th>Temperature [K]</th>
+        <th>Pressure [bar]</th>
+        <th>Vibration [mm/s]</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for item in data %}
+      <tr>
+        <td>{{ item.timestamp }}</td>
+        <td>{{ item.temperature_K }}</td>
+        <td>{{ item.pressure_bar }}</td>
+        <td>{{ item.vibration_mms }}</td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</body>
+</html>
